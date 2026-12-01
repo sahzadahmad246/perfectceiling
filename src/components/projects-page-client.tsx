@@ -4,16 +4,18 @@ import { FolderKanban, Loader2, Search } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import {
-  getProjectById,
-  projectDetailToForm,
-} from "@/app/admin/projects/actions";
+import { getProjectById } from "@/app/admin/projects/actions";
 import { PageSpinner } from "@/components/page-spinner";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectFormModal } from "@/components/project-form-modal";
 import { ProjectsPageHeader } from "@/components/projects-page-header";
 import { useAppRouter } from "@/hooks/use-app-router";
-import { applyProjectSearch, type ProjectListItem } from "@/lib/projects";
+import {
+  applyProjectSearch,
+  projectDetailToForm,
+  type ProjectFormInput,
+  type ProjectListItem,
+} from "@/lib/projects";
 
 type ProjectsPageClientProps = {
   projects: ProjectListItem[];
@@ -53,9 +55,7 @@ export function ProjectsPageClient({ projects }: ProjectsPageClientProps) {
   const editId = searchParams.get("edit");
 
   const [searchInput, setSearchInput] = useState(urlQuery);
-  const [editData, setEditData] = useState(
-    null as ReturnType<typeof projectDetailToForm> | null,
-  );
+  const [editData, setEditData] = useState<ProjectFormInput | null>(null);
   const [loadingEdit, setLoadingEdit] = useState(false);
 
   const modalOpen = createParam === "1" || Boolean(editId);

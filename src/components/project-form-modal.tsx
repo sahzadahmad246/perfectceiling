@@ -136,7 +136,7 @@ export function ProjectFormModal({
   }, [draftKey, form, open, pendingDraft, slugTouched, storageKey]);
 
   useEffect(() => {
-    if (!open || slugTouched) {
+    if (!open || isEditing || slugTouched) {
       return;
     }
 
@@ -149,7 +149,7 @@ export function ProjectFormModal({
     if (nextSlug !== form.slug) {
       setForm((current) => ({ ...current, slug: nextSlug }));
     }
-  }, [existingSlugs, form.slug, form.title, open, originalSlug, slugTouched]);
+  }, [existingSlugs, form.slug, form.title, isEditing, open, originalSlug, slugTouched]);
 
   if (!open) {
     return null;

@@ -5,7 +5,6 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/admin";
 import {
   PROJECT_STATUSES,
-  projectDetailToForm,
   slugifyProjectTitle,
   type ProjectDetail,
   type ProjectFormInput,
@@ -425,5 +424,3 @@ export async function deleteProjectImage(
     };
   }
 }
-
-export { projectDetailToForm };
